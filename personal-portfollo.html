@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Nair — Frontend &amp; Accessibility Engineer</title>
+  <meta name="description" content="Accessible personal portfolio of Aarav Nair, showcasing semantic web engineering, case studies, and contact details." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --border: #cbd5e1;
+      --focus-ring: #0f172a;
+      --radius: 10px;
+      --max-w: 1040px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #1e293b;
+        --text: #f8fafc;
+        --text-muted: #cbd5e1;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --accent-soft: #172554;
+        --border: #334155;
+        --focus-ring: #f8fafc;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    header.site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 16px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav[aria-label="Primary pages"] ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-tab {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .page-tab:hover {
+      background: var(--surface-alt);
+    }
+
+    .page-tab[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    main {
+      padding-block: 40px 64px;
+    }
+
+    [role="tabpanel"][hidden] {
+      display: none;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.45rem;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 65ch;
+      margin: 0 0 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary {
+        color: #0b1120;
+      }
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+
+    .tag {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      max-width: 560px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .status-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    footer.site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding-block: 24px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#page-home" data-target="page-home">Aarav Nair</a>
+
+      <nav aria-label="Primary pages">
+        <ul role="tablist" aria-label="Portfolio sections">
+          <li role="presentation">
+            <button
+              id="tab-home"
+              class="page-tab"
+              role="tab"
+              type="button"
+              aria-selected="true"
+              aria-controls="page-home"
+              data-target="page-home"
+            >Home</button>
+          </li>
+          <li role="presentation">
+            <button
+              id="tab-projects"
+              class="page-tab"
+              role="tab"
+              type="button"
+              aria-selected="false"
+              aria-controls="page-projects"
+              data-target="page-projects"
+            >Projects</button>
+          </li>
+          <li role="presentation">
+            <button
+              id="tab-about"
+              class="page-tab"
+              role="tab"
+              type="button"
+              aria-selected="false"
+              aria-controls="page-about"
+              data-target="page-about"
+            >About</button>
+          </li>
+          <li role="presentation">
+            <button
+              id="tab-contact"
+              class="page-tab"
+              role="tab"
+              type="button"
+              aria-selected="false"
+              aria-controls="page-contact"
+              data-target="page-contact"
+            >Contact</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <!-- PAGE 1: HOME -->
+    <section
+      id="page-home"
+      role="tabpanel"
+      aria-labelledby="tab-home"
+    >
+      <div class="hero">
+        <h1>Semantic, resilient web interfaces built for everyone.</h1>
+        <p class="lead">
+          I am Aarav Nair, a frontend engineer focused on native HTML semantics, keyboard-first interactions, and WCAG 2.2 AA compliance across complex web applications.
+        </p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" data-jump="page-projects">View case studies</button>
+          <button type="button" class="btn btn-secondary" data-jump="page-contact">Get in touch</button>
+        </div>
+      </div>
+
+      <section aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Featured Work</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <p class="meta">Design System · 2026</p>
+              <h3>CivicForms Component Library</h3>
+              <p>Accessible form primitives with clear error announcements, high-contrast tokens, and zero-dependency keyboard support.</p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">HTML5</li>
+              <li class="tag">ARIA</li>
+              <li class="tag">WCAG AA</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <p class="meta">Web App · 2025</p>
+              <h3>TransitPulse Route Planner</h3>
+              <p>Responsive schedule and route viewer engineered for screen-reader clarity and low-bandwidth mobile connections.</p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Semantic UI</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">Performance</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div>
+              <p class="meta">Audit &amp; Remediation · 2025</p>
+              <h3>LedgerView Reporting Portal</h3>
+              <p>Refactored complex financial tables with proper scope headers, caption summaries, and predictable focus management.</p>
+            </div>
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag">Data Tables</li>
+              <li class="tag">Focus Order</li>
+              <li class="tag">Contrast</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 2: PROJECTS -->
+    <section
+      id="page-projects"
+      role="tabpanel"
+      aria-labelledby="tab-projects"
+      hidden
+    >
+      <h1>Projects &amp; Case Studies</h1>
+      <p class="lead">
+        Selected engineering work emphasizing clear document structure, inclusive controls, and measurable usability improvements.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <p class="meta">2026 · Lead Frontend Engineer</p>
+            <h2>CivicForms Component Library</h2>
+            <p>
+              Built 24 accessible input, fieldset, alert, and disclosure patterns. Reduced form abandonment by 19% during assistive-technology usability testing.
+            </p>
+          </div>
+          <ul class="tag-list" aria-label="CivicForms skills">
+            <li class="tag">Forms</li>
+            <li class="tag">Live Regions</li>
+            <li class="tag">CSS Grid</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div>
+            <p class="meta">2025 · Frontend Architect</p>
+            <h2>TransitPulse Route Planner</h2>
+            <p>
+              Designed a multi-step journey search with explicit landmark regions, high-contrast status badges, and full keyboard navigation.
+            </p>
+          </div>
+          <ul class="tag-list" aria-label="TransitPulse skills">
+            <li class="tag">Landmark Roles</li>
+            <li class="tag">Responsive Layout</li>
+            <li class="tag">Testing</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div>
+            <p class="meta">2025 · Accessibility Consultant</p>
+            <h2>LedgerView Reporting Portal</h2>
+            <p>
+              Eliminated keyboard traps, replaced clickable non-interactive divs with native buttons, and restored logical heading hierarchy across 14 views.
+            </p>
+          </div>
+          <ul class="tag-list" aria-label="LedgerView skills">
+            <li class="tag">WCAG 2.2</li>
+            <li class="tag">Keyboard UX</li>
+            <li class="tag">HTML Tables</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ABOUT -->
+    <section
+      id="page-about"
+      role="tabpanel"
+      aria-labelledby="tab-about"
+      hidden
+    >
+      <h1>About Aarav Nair</h1>
+      <p class="lead">
+        Over seven years of experience partnering with product designers, content strategists, and engineering teams to ship inclusive web software.
+      </p>
+
+      <div class="grid-3">
+        <section class="card" aria-labelledby="approach-heading">
+          <div>
+            <h2 id="approach-heading">Engineering Approach</h2>
+            <p>
+              I start with semantic HTML elements before adding styling or scripts. Native elements give browsers built-in accessibility semantics, keyboard handling, and resilience.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="standards-heading">
+          <div>
+            <h2 id="standards-heading">Accessibility Standards</h2>
+            <p>
+              Every interface is checked against WCAG 2.2 AA criteria: visible focus indicators, sufficient text and UI contrast, reflow at 200% zoom, and reduced-motion support.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="experience-heading">
+          <div>
+            <h2 id="experience-heading">Experience Highlights</h2>
+            <p>
+              Led accessibility guilds, authored internal design-system documentation, and conducted screen-reader and keyboard walkthroughs with real users.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CONTACT -->
+    <section
+      id="page-contact"
+      role="tabpanel"
+      aria-labelledby="tab-contact"
+      hidden
+    >
+      <h1>Contact</h1>
+      <p class="lead">
+        Have a project, design-system review, or accessibility consultation in mind? Send a message below.
+      </p>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="sender-name">Full name <span aria-hidden="true">*</span></label>
+          <input id="sender-name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="sender-email">Email address <span aria-hidden="true">*</span></label>
+          <span id="email-hint" class="hint">We will only use this address to reply to your inquiry.</span>
+          <input
+            id="sender-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            aria-describedby="email-hint"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="inquiry-topic">Topic</label>
+          <select id="inquiry-topic" name="topic">
+            <option value="accessibility-audit">Accessibility audit &amp; remediation</option>
+            <option value="frontend-build">Frontend &amp; design system build</option>
+            <option value="speaking-advisory">Advisory or workshop</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sender-message">Project details <span aria-hidden="true">*</span></label>
+          <textarea id="sender-message" name="message" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send message</button>
+
+        <div
+          id="form-status"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Aarav Nair. Built with semantic HTML5 and WCAG accessibility practices.</p>
+      <p>Email: <a href="mailto:hello@aaravnair.example">hello@aaravnair.example</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const jumpButtons = Array.from(document.querySelectorAll('[data-jump]'));
+      const brandLink = document.querySelector('.brand');
+      const form = document.getElementById('contact-form');
+      const statusBox = document.getElementById('form-status');
+      const yearEl = document.getElementById('year');
+
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      function activatePage(targetId, moveFocusToTab = false) {
+        const validTarget = panels.some((panel) => panel.id === targetId) ? targetId : 'page-home';
+
+        tabs.forEach((tab) => {
+          const isSelected = tab.dataset.target === validTarget;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (isSelected && moveFocusToTab) {
+            tab.focus();
+          }
+        });
+
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== validTarget;
+        });
+
+        if (history.replaceState) {
+          history.replaceState(null, '', '#' + validTarget);
+        }
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.setAttribute('tabindex', tab.getAttribute('aria-selected') === 'true' ? '0' : '-1');
+
+        tab.addEventListener('click', () => {
+          activatePage(tab.dataset.target, false);
+        });
+
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = null;
+          if (event.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (event.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (event.key === 'Home') {
+            nextIndex = 0;
+          } else if (event.key === 'End') {
+            nextIndex = tabs.length - 1;
+          }
+
+          if (nextIndex !== null) {
+            event.preventDefault();
+            const nextTab = tabs[nextIndex];
+            activatePage(nextTab.dataset.target, true);
+          }
+        });
+      });
+
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activatePage(btn.dataset.jump, false);
+          const targetPanel = document.getElementById(btn.dataset.jump);
+          const heading = targetPanel && targetPanel.querySelector('h1');
+          if (heading) {
+            heading.setAttribute('tabindex', '-1');
+            heading.focus();
+          }
+        });
+      });
+
+      if (brandLink) {
+        brandLink.addEventListener('click', (event) => {
+          event.preventDefault();
+          activatePage('page-home', false);
+        });
+      }
+
+      const initialHash = window.location.hash.replace(/^#/, '');
+      if (initialHash) {
+        activatePage(initialHash, false);
+      }
+
+      if (form && statusBox) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          const nameInput = document.getElementById('sender-name');
+          const emailInput = document.getElementById('sender-email');
+          const messageInput = document.getElementById('sender-message');
+
+          const nameVal = nameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          const messageVal = messageInput.value.trim();
+
+          statusBox.hidden = false;
+
+          if (!nameVal) {
+            statusBox.textContent = 'Please enter your full name before sending.';
+            nameInput.focus();
+            return;
+          }
+
+          if (!emailVal || !emailInput.checkValidity()) {
+            statusBox.textContent = 'Please enter a valid email address so I can reply.';
+            emailInput.focus();
+            return;
+          }
+
+          if (!messageVal) {
+            statusBox.textContent = 'Please include a short message about your project.';
+            messageInput.focus();
+            return;
+          }
+
+          statusBox.textContent =
+            'Thank you, ' + nameVal + '. Your inquiry has been validated locally in this single-page demo.';
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
